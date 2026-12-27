@@ -1,0 +1,6 @@
+{
+  "name": "NairaBill",
+  "description": "Privacy-first Nigerian Invoice and Quote Generator with live A4 preview, three templates, 7.5% VAT calculation, amount in words, vector PDF export, and local browser history.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
