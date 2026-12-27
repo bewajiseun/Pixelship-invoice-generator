@@ -36,7 +36,7 @@ All business profile data, logos, numbering counters, and saved document history
 
 ```bash
 # Install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # Start the local development server
 npm run dev
