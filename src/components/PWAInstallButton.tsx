@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { MonitorDown, WifiOff, X } from 'lucide-react';
-import { useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
+import { isDesktopApp, useOnlineStatus, usePWAInstall } from '../hooks/usePWAInstall';
 
 export const PWAInstallButton: React.FC = () => {
   const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
@@ -90,7 +90,7 @@ export const PWAInstallButton: React.FC = () => {
 
 export const OfflineIndicator: React.FC = () => {
   const isOnline = useOnlineStatus();
-  if (isOnline) return null;
+  if (isOnline || isDesktopApp()) return null;
   return (
     <div
       role="status"

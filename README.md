@@ -51,7 +51,38 @@ npm run build
 npm run preview
 ```
 
-## Installing as a Desktop App
+## Installing as a Standalone Desktop App (`.exe` / `.dmg`)
+
+PixelShip includes an isolated **Electron** desktop wrapper under `desktop/` and a GitHub Actions workflow (`.github/workflows/build-desktop.yml`) that builds standalone installers with no browser dependency.
+
+### Build via GitHub Actions (Recommended)
+
+1. Push/sync this project to your GitHub repository.
+2. Open the **Actions** tab on GitHub and select **Build PixelShip Desktop App**.
+3. Click **Run workflow** (or push a version tag like `v1.0.0`).
+4. When the run finishes, download **PixelShip-Windows** (`.exe` installer with desktop shortcut + portable `.exe`) or **PixelShip-macOS** (`.dmg`).
+
+### What Updates Automatically?
+
+- **Data you edit inside the app** (logo, business profile, brand colour, saved invoices/quotes, numbering counters) is saved permanently in your computer's local app data folder (`%APPDATA%\PixelShip` on Windows, `~/Library/Application Support/PixelShip` on macOS) and stays intact across restarts and app updates.
+- **Code or template changes** require syncing to GitHub, running the workflow again, and installing the new `.exe` or `.dmg`.
+
+### Build Locally
+
+```bash
+# Build the relative-path bundle for Electron
+ELECTRON_BUILD=true npm run build
+
+# Copy the bundle into desktop/app
+rm -rf desktop/app && mkdir -p desktop/app && cp -r dist/* desktop/app/
+
+# Install Electron packager and build
+cd desktop
+npm install
+npm run dist:win   # or npm run dist:mac
+```
+
+## Installing as a Browser Desktop App (PWA)
 
 1. Open the deployed app URL directly in **Chrome** or **Edge**.
 2. Click **Install app** in the toolbar (or the install icon in the browser address bar).

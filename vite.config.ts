@@ -6,11 +6,15 @@ import {defineConfig} from 'vite';
 import {VitePWA} from 'vite-plugin-pwa';
 
 export default defineConfig(() => {
+  const isElectronBuild = process.env.ELECTRON_BUILD === 'true';
+
   return {
+    base: isElectronBuild ? './' : '/',
     plugins: [
       react(),
       tailwindcss(),
       VitePWA({
+        disable: isElectronBuild,
         registerType: 'autoUpdate',
         includeAssets: [
           'icon.svg',
