@@ -82,6 +82,17 @@ npm install
 npm run dist:win   # or npm run dist:mac
 ```
 
+## Installing on Android (`.apk`)
+
+PixelShip includes an isolated **Capacitor** wrapper under `mobile/` and a GitHub Actions workflow (`.github/workflows/build-android.yml`) that builds an installable Android APK—no Play Store account needed.
+
+1. Sync this project to your GitHub repository.
+2. Open the **Actions** tab on GitHub and select **Build PixelShip Android APK**.
+3. Click **Run workflow**.
+4. When it completes, download **`PixelShip-Android`**, unzip **`PixelShip-1.0.0.apk`**, transfer or open it on your Android phone, and tap to install.
+
+PDF exports inside the Android APK automatically open the native Save/Share sheet so you can save to Files or send directly on WhatsApp or email.
+
 ## Installing as a Browser Desktop App (PWA)
 
 1. Open the deployed app URL directly in **Chrome** or **Edge**.

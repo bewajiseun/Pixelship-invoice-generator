@@ -755,6 +755,53 @@ export async function exportDocumentPdf(
 
   const custPart = sanitizeFilePart(doc.customer.name || 'Customer');
   const filename = `${doc.number}_${custPart || 'Document'}.pdf`;
+
+  const cap = (
+    window as unknown as {
+      Capacitor?: {
+        isNativePlatform?: () => boolean;
+        Plugins?: {
+          Filesystem?: {
+            writeFile: (opts: {
+              path: string;
+              data: string;
+              directory: string;
+              recursive?: boolean;
+            }) => Promise<{ uri: string }>;
+          };
+          Share?: {
+            share: (opts: {
+              title?: string;
+              text?: string;
+              url?: string;
+              dialogTitle?: string;
+            }) => Promise<void>;
+          };
+        };
+      };
+    }
+  ).Capacitor;
+
+  if (cap?.isNativePlatform?.() && cap.Plugins?.Filesystem) {
+    const dataUri = pdf.output('datauristring');
+    const base64 = dataUri.includes('base64,') ? dataUri.split('base64,')[1] : dataUri;
+    const saved = await cap.Plugins.Filesystem.writeFile({
+      path: filename,
+      data: base64,
+      directory: 'CACHE',
+      recursive: true,
+    });
+    if (cap.Plugins.Share) {
+      await cap.Plugins.Share.share({
+        title: filename,
+        text: `${docTitle} ${doc.number}`,
+        url: saved.uri,
+        dialogTitle: 'Save or share PDF',
+      });
+    }
+    return filename;
+  }
+
   pdf.save(filename);
   return filename;
 }

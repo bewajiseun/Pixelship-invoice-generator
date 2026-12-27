@@ -7,9 +7,15 @@ interface BeforeInstallPromptEvent extends Event {
 
 export function isDesktopApp(): boolean {
   if (typeof window === 'undefined') return false;
-  const marker = (window as unknown as { pixelshipDesktop?: { isDesktop?: boolean } })
-    .pixelshipDesktop;
-  return Boolean(marker?.isDesktop) || /electron/i.test(window.navigator.userAgent);
+  const win = window as unknown as {
+    pixelshipDesktop?: { isDesktop?: boolean };
+    Capacitor?: { isNativePlatform?: () => boolean };
+  };
+  return (
+    Boolean(win.pixelshipDesktop?.isDesktop) ||
+    Boolean(win.Capacitor?.isNativePlatform?.()) ||
+    /electron/i.test(window.navigator.userAgent)
+  );
 }
 
 export function usePWAInstall() {

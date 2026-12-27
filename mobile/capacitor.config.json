@@ -1,0 +1,10 @@
+{
+  "appId": "ng.pixelship.invoices",
+  "appName": "PixelShip",
+  "webDir": "www",
+  "backgroundColor": "#F4F6F8",
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true
+  }
+}
